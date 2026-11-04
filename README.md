@@ -1,0 +1,49 @@
+# Monte Napoleone — WordPress landing theme
+
+An Arabic (RTL) one-page WordPress theme built from the *Monte Napoleone Landing Page* design by Reportage Egypt. You can change every text, image, list and color without touching code. Each form's fields and the emails that receive its submissions are managed from the dashboard.
+
+## Install
+
+1. Download **`monte-napoleone.zip`** from this repository.
+2. In WordPress, go to **Appearance → Themes → Add New → Upload Theme**, choose the zip, then click **Install** and **Activate**.
+3. The landing page appears on the home page automatically.
+
+## Edit the page content: Appearance → Customize → *Landing Page (Monte Napoleone)*
+
+| Section | What you can change |
+|---|---|
+| 1. General | Accent colors, WhatsApp number and pre-filled message, button texts, floating WhatsApp button |
+| 2. Header | Logo and menu links (you can also assign a WordPress menu to the *Header menu* location) |
+| 3. Hero | Background image, project logo, title, subtitle, paragraph, facts bar (add, remove or reorder items) |
+| 4. About | Show/hide, number, headings, paragraph, stats boxes, two images |
+| 5. Features | Feature cards: title, text, icon (18 built-in icons, or upload your own), highlighted card |
+| 6. Location | Distance cards, map image, optional Google Maps link |
+| 7. Units | Unit cards (type, price, image), price label, currency, note bar |
+| 8. Payment | Plan cards |
+| 9. Gallery | Slides (image, caption, cover/contain), autoplay speed |
+| 10. Registration | Show/hide, number, headings |
+| 11. Footer | Logo, tagline, copyright (`{year}` is replaced with the current year) |
+
+In every list you can add, duplicate, delete and drag items to reorder them.
+
+## Forms and email: Dashboard → *Landing Forms*
+
+There are two forms: the **main registration section** and the **popup** that opens from every "سجل الآن" button. For each form you can set:
+
+- **Fields:** add, remove and drag to reorder. Types: text, email, phone, number, long text, dropdown, radio, checkboxes, date and hidden. Each field can be required or optional, and full or half width.
+- **Texts:** title, intro, button, consent note, success title and message. Placeholders such as `{first_name}`, or any field key (for example `{phone}`), are filled in automatically.
+- **Email:** recipients (several, comma separated), CC, BCC and subject.
+- **Auto-reply** to the visitor (needs an Email field).
+- **Redirect** to a thank-you page after submitting (useful for ad conversion tracking).
+
+You can also place either form on any page with the shortcode `[mn_form id="register"]` or `[mn_form id="popup"]`.
+
+**Email & SMTP**: set the sender name and address, the default country code (used to build WhatsApp links in emails), SMTP details (recommended so emails don't go to spam), and the validation messages visitors see. This page also has a test-email button.
+
+**Leads**: every submission is also saved here, including the page URL and UTM/gclid/fbclid campaign parameters. A copy is kept even if the email fails. You can **export everything to CSV**, and Arabic displays correctly in Excel.
+
+Spam protection uses a hidden honeypot field, a minimum time to fill in the form and a limit per IP. It works with page-caching plugins. After a successful submission the theme fires `dataLayer` (`mn_lead`), Meta Pixel `Lead` and GA4 `generate_lead` events if those trackers are installed.
+
+## Note about images
+
+The design export only contained the hero, facade (day and night) and map photos. The other unit and gallery photos (aerial view, master plan, streets, etc.) were not included in the file. The theme uses the available photos as placeholders. Upload the real photos in **Customize → Units** and **Customize → Gallery**.

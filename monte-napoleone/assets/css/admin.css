@@ -1,0 +1,25 @@
+/* Forms admin */
+.mn-admin .mn-card{background:#fff;border:1px solid #dcdcde;border-radius:6px;padding:4px 20px 16px;margin:18px 0;max-width:1400px}
+.mn-admin .mn-card h2{margin:16px 0 8px}
+.mn-admin .mn-fields input[type=text],.mn-admin .mn-fields select,.mn-admin .mn-fields textarea{width:100%}
+.mn-admin .mn-fields td{vertical-align:top}
+.mn-admin .mn-col-drag{width:24px;cursor:move;color:#8c8f94}
+.mn-admin .mn-fields textarea{min-height:34px}
+.mn-admin .mn-fields textarea:disabled{opacity:.35}
+.mn-admin .ui-sortable-helper{background:#fffbe6;display:table}
+
+/* Customizer repeater */
+.customize-control-mn_repeater .mn-rep-rows{margin:8px 0}
+.mn-rep-row{background:#fff;border:1px solid #dcdcde;border-radius:4px;margin-bottom:6px}
+.mn-rep-head{display:flex;align-items:center;gap:6px;padding:8px 10px;cursor:pointer;font-weight:600}
+.mn-rep-head .mn-rep-title{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mn-rep-drag{color:#8c8f94;cursor:move}
+.mn-rep-tools .button-link{color:#50575e;text-decoration:none}
+.mn-rep-tools .mn-rep-del{color:#b32d2e}
+.mn-rep-body{padding:4px 10px 10px;border-top:1px solid #f0f0f1}
+.mn-rep-field{margin-top:8px}
+.mn-rep-field input[type=text],.mn-rep-field textarea,.mn-rep-field select{width:100%}
+.mn-rep-label{display:block;font-size:12px;color:#50575e;margin-bottom:3px}
+.mn-rep-img img{max-width:100%;max-height:110px;display:block;margin-bottom:6px;border-radius:3px}
+.mn-rep-imgrm{color:#b32d2e}
+.mn-admin .mn-fields select[name$="[width]"]{min-width:80px}
