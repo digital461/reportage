@@ -405,7 +405,8 @@ function mn_handle_submit() {
 		array(
 			'title'    => mn_fill( $form['success_title'], $vars ),
 			'text'     => mn_fill( $form['success_text'], $vars ),
-			'redirect' => $form['redirect'] ? esc_url_raw( $form['redirect'] ) : '',
+			// Lead is emailed + saved above; now send the visitor to the Thank You page.
+			'redirect' => $form['redirect'] ? esc_url_raw( $form['redirect'] ) : mn_thank_you_url(),
 		)
 	);
 }

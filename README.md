@@ -44,6 +44,14 @@ You can also place either form on any page with the shortcode `[mn_form id="regi
 
 Spam protection uses a hidden honeypot field, a minimum time to fill in the form and a limit per IP. It works with page-caching plugins. After a successful submission the theme fires `dataLayer` (`mn_lead`), Meta Pixel `Lead` and GA4 `generate_lead` events if those trackers are installed.
 
+## Thank You page: `/thank-you`
+
+After any registration form is submitted successfully (main section form, the popup opened from every “سجل الآن” button, the mobile bar, or a `[mn_form]` shortcode), the visitor is redirected to **`https://<your-domain>/thank-you/`**. The redirect only happens after the server has validated the data, sent the email and saved the lead. If a field is missing or invalid, or the submission fails, the visitor stays on the form and sees the error message.
+
+- The page uses the provided *Monte Napoleone Thank You* design as-is, without the site header or footer. It is set to `noindex` so search engines don't list it. Tracking codes added by plugins (Meta Pixel, GTM, GA4) still load on it, which makes it a reliable conversion page.
+- No WordPress page needs to be created; the theme serves this URL itself. If **Settings → Permalinks** is set to “Plain”, the page is served at `/?mn_thank_you=1` instead, so choose any other permalink setting to use `/thank-you`.
+- The WhatsApp button uses the number from **Customize → General**.
+
 ## Note about images
 
 The design export only contained the hero, facade (day and night) and map photos. The other unit and gallery photos (aerial view, master plan, streets, etc.) were not included in the file. The theme uses the available photos as placeholders. Upload the real photos in **Customize → Units** and **Customize → Gallery**.

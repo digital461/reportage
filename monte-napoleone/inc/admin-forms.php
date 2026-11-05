@@ -104,7 +104,7 @@ function mn_forms_page() {
 					mn_admin_input( 'success_title', 'Success title', $form, 'text', 'Placeholders: {first_name}, {name}, or any field key like {phone}.' );
 					mn_admin_input( 'success_text', 'Success message', $form, 'textarea' );
 					mn_admin_input( 'again_text', 'Link under success message', $form, 'text', 'Section form: “send another request”. Popup: “close”. Leave empty to hide.' );
-					mn_admin_input( 'redirect', 'Redirect after success (optional URL)', $form, 'url', 'E.g. a thank-you page for ad conversion tracking. Leave empty to show the success message.' );
+					mn_admin_input( 'redirect', 'Redirect after success (optional URL)', $form, 'url', 'Leave empty to use the site Thank You page (' . esc_html( mn_thank_you_url() ) . '), which all forms use by default.' );
 					?>
 				</table>
 			</div>

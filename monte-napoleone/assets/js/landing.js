@@ -184,7 +184,12 @@
           if (window.dataLayer) { window.dataLayer.push({ event: 'mn_lead', form_id: fd.get('form_id') }); }
           if (typeof window.fbq === 'function') { window.fbq('track', 'Lead'); }
           if (typeof window.gtag === 'function') { window.gtag('event', 'generate_lead', { form_id: fd.get('form_id') }); }
-          if (data.redirect) { window.location.href = data.redirect; return; }
+          if (data.redirect) {
+            // Keep the button locked and give tracking events a moment to send.
+            btn.disabled = true;
+            setTimeout(function () { window.location.href = data.redirect; }, 500);
+            return;
+          }
           $('[data-mn-success-title]', wrap).textContent = data.title || '';
           $('[data-mn-success-text]', wrap).textContent = data.text || '';
           $('[data-mn-form-body]', wrap).hidden = true;
@@ -195,5 +200,10 @@
           err.textContent = (cfg.msg && cfg.msg.failed) || 'Error';
         });
     });
+  });
+
+  /* Coming back from the Thank You page (browser Back): unlock the buttons. */
+  window.addEventListener('pageshow', function (e) {
+    if (e.persisted) { $$('[data-mn-form] button[type=submit]').forEach(function (b) { b.disabled = false; }); }
   });
 })();
