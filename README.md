@@ -54,6 +54,12 @@ After any registration form is submitted successfully (main section form, the po
 - No WordPress page needs to be created; the theme serves this URL itself. If **Settings → Permalinks** is set to “Plain”, the page is served at `/?mn_thank_you=1` instead, so choose any other permalink setting to use `/thank-you`.
 - The WhatsApp button uses the number from **Customize → General**.
 
+## WhatsApp click tracking (Google Tag Manager)
+
+Every WhatsApp button has the class **`mn-wa-btn`**, plus a class saying where it is: `mn-wa--header`, `mn-wa--hero`, `mn-wa--overview`, `mn-wa--features`, `mn-wa--location`, `mn-wa--units`, `mn-wa--payment`, `mn-wa--register`, `mn-wa--footer`, `mn-wa--float`, `mn-wa--mobile-bar`, `mn-wa--form-success`, `mn-wa--popup-success` or `mn-wa--thank-you`. The icon and text inside each button ignore clicks, so a click always registers on the button and `{{Click Classes}}` never comes back empty.
+
+GTM trigger: **Click - All Elements**, fire on *Some Clicks* where **`Click Classes` contains `mn-wa-btn`**.
+
 ## Note about images
 
 The design export only contained the hero, facade (day and night) and map photos. The other unit and gallery photos (aerial view, master plan, streets, etc.) were not included in the file. The theme uses the available photos as placeholders. Upload the real photos in **Customize → Units** and **Customize → Gallery**.

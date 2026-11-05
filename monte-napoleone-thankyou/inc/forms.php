@@ -136,7 +136,7 @@ function mn_render_form( $id, $context = 'section' ) {
 			<?php if ( 'section' === $context ) : ?>
 				<div class="reg__alt">
 					<span><?php mn_e( 'register_alt_text' ); ?></span>
-					<?php mn_wa_button( '', 20 ); ?>
+					<?php mn_wa_button( '', 20, null, 'register' ); ?>
 				</div>
 			<?php endif; ?>
 		</div>
@@ -146,7 +146,7 @@ function mn_render_form( $id, $context = 'section' ) {
 			<h2 role="status" data-mn-success-title></h2>
 			<p data-mn-success-text></p>
 			<div class="mn-btns" style="justify-content:center">
-				<?php mn_wa_button( 'btn btn-od btn-md', 20 ); ?>
+				<?php mn_wa_button( 'btn btn-od btn-md', 20, null, 'modal' === $context ? 'popup-success' : 'form-success' ); ?>
 				<?php if ( $form['again_text'] ) : ?>
 					<button class="mn-link-btn" type="button" data-mn-<?php echo 'modal' === $context ? 'close' : 'again'; ?>><?php echo esc_html( $form['again_text'] ); ?></button>
 				<?php endif; ?>

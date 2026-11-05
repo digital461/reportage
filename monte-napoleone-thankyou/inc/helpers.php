@@ -82,11 +82,20 @@ function mn_title( $section, $tag = 'h2', $class = 'mn-h2' ) {
 	);
 }
 
+/**
+ * Classes added to every WhatsApp link, for click tracking (e.g. GTM
+ * {{Click Classes}} contains "mn-wa-btn"). $loc tells where the button is.
+ */
+function mn_wa_classes( $class, $loc ) {
+	return trim( $class . ' mn-wa-btn' . ( $loc ? ' mn-wa--' . sanitize_html_class( $loc ) : '' ) );
+}
+
 /** WhatsApp button. */
-function mn_wa_button( $class = 'btn btn-o btn-md', $icon_size = 20, $label = null ) {
+function mn_wa_button( $class = 'btn btn-o btn-md', $icon_size = 20, $label = null, $loc = '' ) {
 	if ( null === $label ) {
 		$label = mn_mod( 'whatsapp_btn_text' );
 	}
+	$class = mn_wa_classes( $class, $loc );
 	printf(
 		'<a class="%1$s" href="%2$s" target="_blank" rel="noopener">%3$s%4$s</a>',
 		esc_attr( $class ),
