@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'MN_VERSION', '1.1.0' );
+define( 'MN_VERSION', '1.2.0' );
 
 require_once get_template_directory() . '/inc/defaults.php';
 require_once get_template_directory() . '/inc/helpers.php';
@@ -99,6 +99,28 @@ add_action(
 	80
 );
 
+/*
+ * Customizer settings are stored per theme folder. When this theme is
+ * activated for the first time, copy the settings from the earlier
+ * "monte-napoleone" theme so your texts, images and colors carry over.
+ */
+add_action(
+	'after_switch_theme',
+	function () {
+		$mine = (array) get_option( 'theme_mods_' . get_stylesheet(), array() );
+		if ( isset( $mine['mn_imported'] ) ) {
+			return;
+		}
+		$old = get_option( 'theme_mods_monte-napoleone' );
+		if ( is_array( $old ) && 'monte-napoleone' !== get_stylesheet() ) {
+			unset( $old['nav_menu_locations'], $old['custom_css_post_id'] );
+			$mine = array_merge( $old, $mine );
+		}
+		$mine['mn_imported'] = 1;
+		update_option( 'theme_mods_' . get_stylesheet(), $mine );
+	}
+);
+
 /* After activation, point the admin to the two places where things are edited. */
 add_action(
 	'after_switch_theme',
@@ -114,7 +136,7 @@ add_action(
 		}
 		delete_transient( 'mn_welcome' );
 		printf(
-			'<div class="notice notice-info is-dismissible"><p><strong>Monte Napoleone Landing is active.</strong> Edit texts, images and colors in <a href="%1$s">Appearance → Customize → Landing Page</a>. Set form fields and the emails that receive submissions in <a href="%2$s">Landing Forms</a>.</p></div>',
+			'<div class="notice notice-info is-dismissible"><p><strong>Monte Napoleone + Thank You Page is active.</strong> Edit texts, images and colors in <a href="%1$s">Appearance → Customize → Landing Page</a>. Set form fields and the emails that receive submissions in <a href="%2$s">Landing Forms</a>.</p></div>',
 			esc_url( admin_url( 'customize.php?autofocus[panel]=mn_landing' ) ),
 			esc_url( admin_url( 'admin.php?page=mn-forms' ) )
 		);

@@ -1,12 +1,14 @@
-# Monte Napoleone — WordPress landing theme
+# Monte Napoleone + Thank You Page — WordPress landing theme
 
 An Arabic (RTL) one-page WordPress theme built from the *Monte Napoleone Landing Page* design by Reportage Egypt. You can change every text, image, list and color without touching code. Each form's fields and the emails that receive its submissions are managed from the dashboard.
 
 ## Install
 
-1. Download **`monte-napoleone.zip`** from this repository.
+1. Download **`monte-napoleone-thankyou.zip`** from this repository.
 2. In WordPress, go to **Appearance → Themes → Add New → Upload Theme**, choose the zip, then click **Install** and **Activate**.
 3. The landing page appears on the home page automatically.
+
+The theme is called **“Monte Napoleone + Thank You Page”** (folder `monte-napoleone-thankyou`) and has its own preview image, so it installs **next to** the earlier “Monte Napoleone Landing” theme instead of replacing it. When you activate it for the first time, it copies the Customizer settings (texts, images, colors) from the earlier theme. Form settings and Leads are shared by both themes. After checking the site, you can delete the old “Monte Napoleone Landing” theme.
 
 ## Edit the page content: Appearance → Customize → *Landing Page (Monte Napoleone)*
 
