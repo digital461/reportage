@@ -54,6 +54,32 @@ After any registration form is submitted successfully (main section form, the po
 - No WordPress page needs to be created; the theme serves this URL itself. If **Settings → Permalinks** is set to “Plain”, the page is served at `/?mn_thank_you=1` instead, so choose any other permalink setting to use `/thank-you`.
 - The WhatsApp button uses the number from **Customize → General**.
 
+## CRM connection: Appearance → Customize → *12. CRM integration*
+
+Every successful form submission (section form and popup) is also sent to the CRM:
+`POST {CRM URL}/api/public/leads/intake` with the headers `x-lead-source` (Source ID) and
+`x-lead-token` (Secret key), plus a unique `external_event_id` in each submission.
+
+1. In the CRM, open **Website & landing pages** and copy the **Source ID** and the **Secret key**.
+2. In WordPress, go to **Appearance → Customize → Landing Page → 12. CRM integration**, paste:
+   - **CRM URL**: your CRM domain, for example `crm.example.com`. The intake path is added automatically, or you can paste the full URL.
+   - **Source ID**
+   - **Secret key** (masked; stays on the server and is never sent to visitors' browsers)
+3. Click **Publish**, then send a test lead.
+
+The section shows the last delivery result. Each lead under **Landing Forms → Leads** also has a
+**CRM** row, and the CSV export has a *CRM status* column.
+
+If the CRM is down or returns an error (5xx, 408, 429), the same lead (same `external_event_id`)
+is retried in the background after 2, 10 and 30 minutes. A rejected request (wrong key, 401/403/422)
+is not retried, so fix the key and resend manually. The visitor always goes to the Thank You page;
+emails and saved leads are unaffected. Leave any of the three fields empty to turn the connection off.
+
+JSON body sent: `external_event_id, name, first_name, last_name, phone, phone_international, email,
+unit_type, form_id, form_name, project, page_url, website, ip, user_agent, submitted_at, fields{…},
+utm_source, utm_medium, utm_campaign, utm_term, utm_content, gclid, fbclid`. If the CRM expects other field names,
+adjust them with the `mn_crm_payload` filter.
+
 ## Note about images
 
 The design export only contained the hero, facade (day and night) and map photos. The other unit and gallery photos (aerial view, master plan, streets, etc.) were not included in the file. The theme uses the available photos as placeholders. Upload the real photos in **Customize → Units** and **Customize → Gallery**.

@@ -395,9 +395,13 @@ function mn_handle_submit() {
 
 	$mail_ok = mn_send_notification( $form_id, $form, $values, $meta, $vars, $settings );
 
+	$lead_id = 0;
 	if ( ! empty( $settings['save_leads'] ) ) {
-		mn_save_lead( $form_id, $form, $values, $meta, $vars, $mail_ok );
+		$lead_id = (int) mn_save_lead( $form_id, $form, $values, $meta, $vars, $mail_ok );
 	}
+
+	// Send the lead to the CRM (Customizer → 12. CRM integration). Failures never block the visitor.
+	mn_crm_send( $form_id, $form, $values, $meta, $vars, $lead_id );
 
 	do_action( 'mn_form_submitted', $form_id, $values, $meta );
 

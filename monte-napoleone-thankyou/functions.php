@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'MN_VERSION', '1.2.0' );
+define( 'MN_VERSION', '1.3.0' );
 
 require_once get_template_directory() . '/inc/defaults.php';
 require_once get_template_directory() . '/inc/helpers.php';
@@ -15,6 +15,7 @@ require_once get_template_directory() . '/inc/customizer.php';
 require_once get_template_directory() . '/inc/forms.php';
 require_once get_template_directory() . '/inc/leads.php';
 require_once get_template_directory() . '/inc/thank-you.php';
+require_once get_template_directory() . '/inc/crm.php';
 if ( is_admin() ) {
 	require_once get_template_directory() . '/inc/admin-forms.php';
 }

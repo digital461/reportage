@@ -54,12 +54,13 @@ function mn_save_lead( $form_id, $form, $values, $meta, $vars, $mail_ok ) {
 		true
 	);
 	if ( is_wp_error( $id ) ) {
-		return;
+		return 0;
 	}
 	update_post_meta( $id, '_mn_form', $form_id );
 	update_post_meta( $id, '_mn_values', wp_slash( wp_json_encode( $values, JSON_UNESCAPED_UNICODE ) ) );
 	update_post_meta( $id, '_mn_meta', wp_slash( wp_json_encode( $meta, JSON_UNESCAPED_UNICODE ) ) );
 	update_post_meta( $id, '_mn_mail', $mail_ok ? 'sent' : 'failed' );
+	return $id;
 }
 
 function mn_lead_values( $post_id ) {
@@ -128,6 +129,10 @@ add_action(
 				}
 				$mail = get_post_meta( $post->ID, '_mn_mail', true );
 				echo '<tr><th style="color:#777">email</th><td style="color:#777">' . esc_html( $mail ) . '</td></tr>';
+				$crm = get_post_meta( $post->ID, '_mn_crm', true );
+				if ( $crm ) {
+					echo '<tr><th style="color:#777">CRM</th><td dir="ltr" style="color:#777">' . esc_html( $crm ) . '<br><small>' . esc_html( get_post_meta( $post->ID, '_mn_crm_event_id', true ) ) . '</small></td></tr>';
+				}
 				echo '</tbody></table>';
 			},
 			'mn_lead',
@@ -181,6 +186,7 @@ add_action(
 				}
 			}
 			$row['Email status'] = get_post_meta( $p->ID, '_mn_mail', true );
+			$row['CRM status']   = get_post_meta( $p->ID, '_mn_crm', true );
 			$cols                = array_unique( array_merge( $cols, array_keys( $row ) ) );
 			$rows[]              = $row;
 		}
