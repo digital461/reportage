@@ -32,7 +32,7 @@ $wa = mn_wa_href();
 			<?php endif; ?>
 			<div class="mn-btns" style="margin-top:6px">
 				<?php mn_reg_button( 'btn btn-y btn-lg', true ); ?>
-				<?php mn_wa_button( 'btn btn-o btn-lg', 22, null, 'hero' ); ?>
+				<?php mn_wa_button( 'btn btn-o btn-lg', 22 ); ?>
 			</div>
 		</div>
 		<?php $facts = mn_list( 'hero_facts' ); ?>
@@ -69,7 +69,7 @@ $wa = mn_wa_href();
 			<?php endif; ?>
 			<div class="mn-btns" style="padding-top:4px">
 				<?php mn_reg_button( 'btn btn-y btn-md' ); ?>
-				<?php mn_wa_button( 'btn btn-od btn-md', 20, null, 'overview' ); ?>
+				<?php mn_wa_button( 'btn btn-od btn-md' ); ?>
 			</div>
 		</div>
 		<div class="ov__media">
@@ -94,7 +94,7 @@ $wa = mn_wa_href();
 				<?php mn_eyebrow( 'features' ); ?>
 				<?php mn_title( 'features' ); ?>
 			</div>
-			<?php mn_wa_button( 'btn btn-o btn-md', 20, null, 'features' ); ?>
+			<?php mn_wa_button( 'btn btn-o btn-md' ); ?>
 		</div>
 		<div class="feat-grid">
 			<?php foreach ( mn_list( 'features' ) as $f ) : ?>
@@ -131,7 +131,7 @@ $wa = mn_wa_href();
 				<?php endforeach; ?>
 			</div>
 			<div class="mn-btns" style="padding-top:4px">
-				<?php mn_wa_button( 'btn btn-od btn-md', 20, null, 'location' ); ?>
+				<?php mn_wa_button( 'btn btn-od btn-md' ); ?>
 				<?php mn_reg_button( 'btn btn-y btn-md' ); ?>
 			</div>
 		</div>
@@ -170,7 +170,7 @@ $wa = mn_wa_href();
 						<?php endif; ?>
 						<div class="card__cta">
 							<?php mn_reg_button( 'btn btn-y' ); ?>
-							<a class="btn btn-od card__wa mn-wa-btn mn-wa--units" href="<?php echo esc_url( $wa ); ?>" target="_blank" rel="noopener" aria-label="<?php echo esc_attr( mn_mod( 'whatsapp_btn_text' ) ); ?>"><?php echo mn_icon( 'whatsapp', 22 ); // phpcs:ignore ?></a>
+							<a class="btn btn-od card__wa" href="<?php echo esc_url( $wa ); ?>" target="_blank" rel="noopener" aria-label="<?php echo esc_attr( mn_mod( 'whatsapp_btn_text' ) ); ?>"><?php echo mn_icon( 'whatsapp', 22 ); // phpcs:ignore ?></a>
 						</div>
 					</div>
 				</article>
@@ -205,7 +205,7 @@ $wa = mn_wa_href();
 		</div>
 		<div class="mn-btns" style="justify-content:center">
 			<?php mn_reg_button( 'btn btn-y btn-lg' ); ?>
-			<?php mn_wa_button( 'btn btn-o btn-lg', 22, null, 'payment' ); ?>
+			<?php mn_wa_button( 'btn btn-o btn-lg', 22 ); ?>
 		</div>
 	</div>
 </section>

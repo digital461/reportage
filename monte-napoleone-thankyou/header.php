@@ -54,7 +54,7 @@ defined( 'ABSPATH' ) || exit;
 		</nav>
 
 		<div class="mn-header__actions">
-			<a class="btn btn-o btn-sm mn-wa-btn mn-wa--header" href="<?php echo esc_url( mn_wa_href() ); ?>" target="_blank" rel="noopener" aria-label="<?php echo esc_attr( mn_mod( 'whatsapp_btn_text' ) ); ?>" style="border-color:rgba(255,255,255,.35)">
+			<a class="btn btn-o btn-sm" href="<?php echo esc_url( mn_wa_href() ); ?>" target="_blank" rel="noopener" aria-label="<?php echo esc_attr( mn_mod( 'whatsapp_btn_text' ) ); ?>" style="border-color:rgba(255,255,255,.35)">
 				<?php echo mn_icon( 'whatsapp', 20 ); // phpcs:ignore ?>
 				<span class="hdr-wa-label"><?php mn_e( 'whatsapp_btn_text' ); ?></span>
 			</a>

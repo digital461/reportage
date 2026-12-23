@@ -19,7 +19,7 @@ defined( 'ABSPATH' ) || exit;
 				<?php endif; ?>
 			</div>
 			<div class="mn-btns">
-				<?php mn_wa_button( 'btn btn-o btn-md', 20, null, 'footer' ); ?>
+				<?php mn_wa_button( 'btn btn-o btn-md' ); ?>
 				<?php mn_reg_button( 'btn btn-y btn-md' ); ?>
 			</div>
 		</div>
@@ -37,13 +37,13 @@ defined( 'ABSPATH' ) || exit;
 
 <?php if ( mn_mod( 'show_whatsapp_fab' ) ) : ?>
 <div class="fab">
-	<a class="mn-wa-btn mn-wa--float" href="<?php echo esc_url( mn_wa_href() ); ?>" target="_blank" rel="noopener" aria-label="<?php echo esc_attr( mn_mod( 'whatsapp_btn_text' ) ); ?>"><?php echo mn_icon( 'whatsapp', 32 ); // phpcs:ignore ?></a>
+	<a href="<?php echo esc_url( mn_wa_href() ); ?>" target="_blank" rel="noopener" aria-label="<?php echo esc_attr( mn_mod( 'whatsapp_btn_text' ) ); ?>"><?php echo mn_icon( 'whatsapp', 32 ); // phpcs:ignore ?></a>
 </div>
 <?php endif; ?>
 
 <div class="mbar">
 	<a class="mbar__reg" href="#register" data-mn-modal><?php mn_e( 'register_btn_text' ); ?></a>
-	<a class="mbar__wa mn-wa-btn mn-wa--mobile-bar" href="<?php echo esc_url( mn_wa_href() ); ?>" target="_blank" rel="noopener"><?php echo mn_icon( 'whatsapp', 22 ); // phpcs:ignore ?><?php mn_e( 'whatsapp_btn_text' ); ?></a>
+	<a class="mbar__wa" href="<?php echo esc_url( mn_wa_href() ); ?>" target="_blank" rel="noopener"><?php echo mn_icon( 'whatsapp', 22 ); // phpcs:ignore ?><?php mn_e( 'whatsapp_btn_text' ); ?></a>
 </div>
 
 </div><!-- .mn-page -->
